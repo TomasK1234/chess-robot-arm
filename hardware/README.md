@@ -10,11 +10,12 @@ The master CAD lives in a Fusion project. The Fusion-to-GitHub add-in exports `a
 
 | File | Purpose | Status |
 |---|---|---|
-| `arm_layout` | Skeleton sketch of the board and the two links, driving every other dimension. Contains the layout parameters. | Done |
-| `MTR7_reference` | Placeholder body of the metal-gear servo used at the shoulder, elbow and Z axis | Done (placeholder dimensions) |
-| `MTR11_reference` | Placeholder body of the mini servo used in the gripper | Done (placeholder dimensions) |
+| `arm_layout` | Master design (Hybrid): the skeleton sketch of the board and the two links, the layout parameters, and the printed parts as components inside it | In progress |
+| `MTR7_reference` | Reference model of the metal-gear servo used at the shoulder, elbow and Z axis | Done (ruler measurements; hump, spline and tab holes are guesses) |
+| `MTR11_reference` | Reference model of the mini servo used in the gripper | Done (ruler measurements; hump, spline and tab holes are guesses) |
 | `base_mount` | Plate around the shoulder servo, being reworked into the pedestal | In progress |
-| Links, elbow, Z mechanism, gripper | | Not started |
+| Gripper (component `gripper` inside `arm_layout`) | Body block, servo pocket, hump hole and gear space are modelled in `gripper_body`. Cover, jaws and gears still to do | In progress |
+| Links, elbow, Z mechanism | | Not started |
 
 ## Conventions
 
@@ -25,15 +26,18 @@ The master CAD lives in a Fusion project. The Fusion-to-GitHub add-in exports `a
 
 ## Servo parameters
 
-The listings give body sizes only. Hole spacing and shaft diameter are placeholders until the real servos arrive and are measured.
+Measured with a ruler in November 2026, about ±0.5 mm. The full table and measuring diagram are in the [design notes](../docs/design-notes.md#measured-servos-ruler-november-2026). In both reference models the origin is on the shaft axis at the top face of the mounting tabs.
 
 | Parameter | MTR7 (shoulder, elbow, Z) | MTR11 (gripper) |
 |---|---|---|
-| Length | 54 mm (probably tab to tab) | 32 mm |
-| Width | 19.5 mm | 12 mm |
-| Height | 45.5 mm | 30 mm |
-| Mounting hole spacing | 20 mm (placeholder) | 28 mm (placeholder) |
-| Shaft diameter | 6 mm (placeholder) | 4.6 mm (placeholder) |
+| Case length | 39.5 mm | 22.5 mm |
+| Case width | 19 mm | 11.5 mm |
+| Tab span, tip to tip | 53 mm | 32 mm |
+| Overall height | about 45 mm | about 28.5 mm |
+| Shaft centre to the nearer case end | 9.5 mm | 6 mm |
+| Hump around the shaft | 2.5 mm tall, 13 mm across (guess) | 4 mm tall, 11.5 mm across (guess) |
+| Spline diameter | 6 mm (guess) | 4.8 mm (guess) |
+| Tab screw holes | not measured | not measured |
 
 ## Bearing parameters
 

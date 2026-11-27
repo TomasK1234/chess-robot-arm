@@ -15,6 +15,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Servo driver corrected to the 8-channel Featherwing, wired by four jumper wires rather than stacked (expected I2C address 0x45)
 - Logic power now comes from the servo rail through a diode into the Pico's VSYS pin, replacing the feed into the Feather's USB pin
 - Bill of materials: stacking headers removed; jumper wires, diode, micro-USB data cable and optional supply switch added
+- Servo reference models rebuilt from ruler measurements, with the origin on the shaft axis at the top face of the tabs
+- Gripper height now derived from its layers: grip point to servo top 72.5 mm (was a 35 mm guess), so the underside of link 2 is at 201.5 mm and the pedestal at 126.2 mm (150.2 mm above the baseboard)
+- `arm_layout` converted from an Assembly design to a Hybrid design so printed parts can live inside it
+- Gripper jaws now grip each piece by friction on its head, not on the neck
+- Bill of materials: arrived parts marked as owned; M2 and M2.5 screws, soft rubber jaw pads, heat-shrink, cable ties and rubber feet added; reminders and a lab checklist added
 
 ### Added
 
@@ -27,6 +32,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Reach verification screenshots (far corner, board centre, nearest squares)
 - Folder structure and READMEs for `hardware`, `firmware` and `software`
 - MIT licence and `.gitignore`
+- Measured dimensions of both servo types, with a measuring diagram
+- Gripper layout: rack and pinion with a 12-tooth, module 1 pinion, and the layer stack that sets the body height
+- Gripper body component (`gripper_body`): block, servo pocket, hump hole and gear space
+- Gripper decisions: straight fingers with friction pads, and a screwed-on bottom cover
 
 ### Fixed
 

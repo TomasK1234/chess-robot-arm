@@ -39,7 +39,7 @@ flowchart LR
 | Decision | Choice | Why |
 |---|---|---|
 | Arm type | SCARA: two vertical-axis rotary joints plus a Z axis | Gravity does not load the planar joints, a chess board is a plane, and two-link inverse kinematics has a closed-form solution. Compact enough to sit beside a monitor. A gantry was rejected as bulky; an articulated arm because its shoulder carries the full arm weight. |
-| End effector | Parallel gripper, gripping the neck of standard Staunton pieces | Works with a real set. A magnet was rejected because standard piece tops are not uniform or flat. |
+| End effector | Parallel gripper with straight fingers and rubber pads, gripping standard Staunton pieces by friction on the head | Works with a real set. A magnet was rejected because standard piece tops are not uniform or flat. |
 | Servo driver | Adafruit PCA9685 Featherwing | Generates the servo PWM in hardware (8 channels, 4 used), so the microcontroller is not tied up with timing. An FPGA would be overkill for four servos. |
 | Controller | Raspberry Pi Pico WH running MicroPython | Cheap, with WiFi built in, and the interactive prompt makes calibration quick. The Featherwing's headers do not allow stacking, so a Feather-shaped board has no advantage. |
 | Joint bearings | 3 inch square lazy-susan bearings at shoulder and elbow | Hobby servo shafts should not carry bending loads. The bearing carries the weight and the servo only rotates it. |

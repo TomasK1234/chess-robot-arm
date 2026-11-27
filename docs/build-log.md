@@ -4,6 +4,20 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## November 2026
 
+### Gripper started: servos measured, body modelled
+
+- **Measured both servo types with a ruler** (about ±0.5 mm): the MTR11 is about 28.5 mm tall and the MTR7 about 45 mm. The full table is in the [design notes](design-notes.md#measured-servos-ruler-november-2026). The hump around each shaft and the tab screw holes are still guesses. Calipers or a test-fit pocket come before printing anything that holds a servo.
+- **Rebuilt the servo reference models.** `MTR11_reference` was redrawn from the measurements. `MTR7_reference` was reshaped in place so the joint in `arm_layout` survived; the old placeholder was 48.5 mm tall with the shaft 19.5 mm from the end. Both now have their origin on the shaft axis at the top face of the tabs.
+- **Laid out the gripper** as a rack and pinion: a 12-tooth, module 1 pinion (6 mm pitch radius) on the MTR11, driving two opposed racks. The full jaw travel takes about 105° of servo rotation, at about 0.10 mm per jaw per degree and about 13 N per jaw at stall. The fingers are 5 mm thick, because 3 mm looked too thin.
+- **The body height is now calculated from its layers** (cover, gears, servo hump, servo case), 17 mm in total, so it follows the real servo once the hump is measured. The grip point to the top of the gripper servo is 72.5 mm, where the first pass guessed 35 mm. Every level above rose by 37.5 mm: the underside of link 2 is at 201.5 mm, and the pedestal is 126.2 mm above the playing surface (150.2 mm above the baseboard).
+- **Converted `arm_layout` to a Hybrid design.** As an Assembly design it could only hold parts as separate files, and a separate file cannot read the layout parameters.
+- **Modelled the gripper body** as the component `gripper_body`: the block, the servo pocket, the hole for the servo hump and the gear space (two rack channels and a pinion pocket, cut from below). Every dimension is a named parameter. A trial change of the hump height and the rack backing rebuilt correctly and was restored.
+- **Decided the jaw shape: straight fingers that grip the head by friction.** Straight fingers cannot reach the neck, because the head above it is wider. Pads stepping inward to reach under the head would make the gripper 48 mm wide and leave only 1.8 mm beside a neighbouring king. Holding a 60 g king with a safety factor of 3 needs about 13 % of the MTR11's stall torque. The real risk is holding the servo at stall, so each piece type gets its own closing position and the pads are soft rubber.
+- **Decided how the body closes: a screwed-on bottom cover** with two slots for the jaws, held by two M2 countersunk screws. It prints without supports and leaves the gears visible during assembly.
+- **Parts list.** Added M2 and M2.5 screws, soft rubber for the jaw pads, heat-shrink and cable ties, and rubber feet, with reminders for when each is needed and a checklist for the first lab visit. The jumper wires and micro-USB cable are already owned.
+- **The bearings were lost in the post.** A replacement was requested from the seller. This only blocks the shoulder and elbow stages.
+- **Still open:** the MTR11 hump height and diameter; the cover, jaws, pinion and rack teeth; a fit clearance for the servo pocket; `mtr7_height` and the shoulder mounting; weighing the king.
+
 ### Controller changed to a Raspberry Pi Pico, power wiring planned
 
 - The servos (3 MTR7, 2 MTR11), the capacitor and the DC socket arrived. The socket fits the supply's plug. Nothing has been measured yet.
