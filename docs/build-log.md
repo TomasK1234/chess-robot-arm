@@ -2,6 +2,19 @@
 
 Newest entries first. Each entry records what was done and what was decided, with the reason.
 
+## December 2026
+
+### Gripper jaws: two pieces screwed together, printer and baseboard plans
+
+- **Added the cover and the jaws.** The cover (`gripper_cover`) closes the gear space and has a slot for each jaw. Each jaw (`gripper_jaw`, used twice) is an L shape: a finger, a top bar under the cover, a neck through the slot and a rack inside the body. The top bars are half-width and pass side by side, which raised everything above the fingers by 5 mm: the grip point to the top of the gripper servo is now 77.5 mm, the underside of link 2 is at 206.5 mm and the pedestal is 131.2 mm above the playing surface (155.2 mm above the baseboard).
+- **Found that a one-piece jaw cannot be assembled**: it is wider than its slot both above and below the cover. Compared three fixes with free body diagrams and stress estimates. Chose **option 3**: split each jaw where the neck meets the top bar and join the two pieces from below with two M2 × 12 countersunk screws. The upper piece (rack and neck) prints upright for smooth teeth; the lower piece (top bar and finger) prints on its side for a strong finger. Rejected a thin glued or cross-screwed neck (too weak) and open-ended slots (fragile cover strips, jaws can walk out, racks set in step blind, and a one-piece jaw that needs supports).
+- **Sized the screw joint from the forces.** The most loaded screw sees about 36 N pulling and 20 N sideways at the servo's stall. Every hole has 2 mm of plastic round it, which set the neck at 5.7 mm and the rack backing at 5.7 mm and widened the body to 29.7 mm. That leaves 1.1 mm beside a neighbouring knight's head, so the queen and knight heights should be measured.
+- **Modelled it in place**, driven by new parameters (`m2_pilot_dia`, `m2_clearance_dia`, `m2_head_dia`, `screw_wall`, `jaw_screw_length`, `jaw_screw_inset`, `jaw_screw_line`). Volumes matched the hand calculations, nothing overlaps with the jaws open, half closed or closed, and a trial change of `screw_wall` to 2.5 mm moved the holes and widened the neck, slots and body as intended before being restored.
+- **Printer: a Bambu Lab A1 at home** (256 mm build volume), in PLA Matte or PETG; no ABS or ASA. Everything planned fits except the 291.8 mm links, which will become a beam with bolt-on end hubs.
+- **Baseboard: no laser cutter needed.** A 9 mm MDF or plywood sheet cut to size in the shop, with printed corner stops for the chess board. Decided at the start of the pedestal stage; it does not change any other part.
+- **Ordered an M2/M2.5/M3 countersunk screw kit** (£8.98) for the jaws, the cover and the electronics.
+- **Next:** a test print for the servo pocket, hump hole, sliding clearance and M2 hole sizes. The servos and other parts are away for two weeks, so the print is made now and tried when they are back.
+
 ## November 2026
 
 ### Gripper started: servos measured, body modelled

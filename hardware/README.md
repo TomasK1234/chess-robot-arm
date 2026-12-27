@@ -14,8 +14,12 @@ The master CAD lives in a Fusion project. The Fusion-to-GitHub add-in exports `a
 | `MTR7_reference` | Reference model of the metal-gear servo used at the shoulder, elbow and Z axis | Done (ruler measurements; hump, spline and tab holes are guesses) |
 | `MTR11_reference` | Reference model of the mini servo used in the gripper | Done (ruler measurements; hump, spline and tab holes are guesses) |
 | `base_mount` | Plate around the shoulder servo, being reworked into the pedestal | In progress |
-| Gripper (component `gripper` inside `arm_layout`) | Body block, servo pocket, hump hole and gear space are modelled in `gripper_body`. Cover, jaws and gears still to do | In progress |
+| Gripper (component `gripper` inside `arm_layout`) | `gripper_body` (block, servo pocket, hump hole, gear space), `gripper_cover` (slotted bottom cover) and `gripper_jaw` (two bodies: `jaw_upper` rack and neck, `jaw_lower` top bar and finger, joined by two M2 × 12 countersunk screws; used twice). Pinion and rack teeth, cover screw holes and the servo attachment still to do | In progress |
 | Links, elbow, Z mechanism | | Not started |
+
+## Printing
+
+Parts are printed on a Bambu Lab A1 (256 x 256 x 256 mm) in PLA Matte or PETG. Every printed part has to fit that volume, so the 291.8 mm links will be split into a beam and bolt-on hubs.
 
 ## Conventions
 

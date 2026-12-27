@@ -6,7 +6,8 @@ The staged plan for the mechanical design. Each stage ends with a check that mus
 
 - **One master design.** `arm_layout` holds the user parameters, so every printed part becomes a component inside it, driven by those parameters. The file was converted from an Assembly design to a Hybrid design in November 2026, because an Assembly design only allows parts in separate files, and those cannot read these parameters. The servo and bearing models are inserted as linked reference components. The work in `base_mount` gets folded into the pedestal component. One document means one set of parameters and one place to check clearances.
 - **Design from the gripper back to the base.** Each stage carries everything after it. The gripper and Z axis set the height of link 2, which sets link 1, which sets the pedestal height. That is why the pedestal is paused until the gripper and Z axis exist, even though work on it had started.
-- **Shared baseboard.** The arm and the chess board mount on one laser-cut baseboard (6 mm plywood, MDF or acrylic, about 519 x 544 mm). The pedestal bolts to it, and an engraved outline or locating strips put the board in the same place every time. The arm cannot tip over (with roughly 330 g reaching about 300 mm out, a free-standing base would need about 1 kg of ballast). The board also stays registered to the arm, so square calibration and camera calibration survive being bumped. Check the laser cutter's bed size; the baseboard can be split in two with a joining plate if needed.
+- **Printer and materials.** Parts are printed at home on a Bambu Lab A1 (256 x 256 x 256 mm, open frame) in PLA Matte or PETG. Only low-fume materials (no ABS or ASA). Every printed part must fit the 256 mm build volume.
+- **Shared baseboard.** The arm and the chess board mount on one baseboard (about 519 x 544 mm). No laser cutter is needed: a 9 mm MDF or plywood sheet cut to size in the shop (B&Q cuts sheets bought there). The pedestal is fixed to it through a printed foot with short wood screws, and printed corner stops put the board in the same place every time. A desk clamp with no baseboard is the fallback. Decided at the start of Stage 6; it does not affect any other part's dimensions. The arm cannot tip over (with roughly 330 g reaching about 300 mm out, a free-standing base would need about 1 kg of ballast). The board also stays registered to the arm, so square calibration and camera calibration survive being bumped.
 - **Test the riskiest part first.** Before printing the whole arm, print one joint (bearing, servo and hub) and bench-test it with the servo driver.
 
 ## Stage 0: buy the reference parts (ordered November 2026)
@@ -34,7 +35,9 @@ The servos were measured with a ruler in November 2026 (about ±0.5 mm; see the 
 
 - **Concept:** a parallel gripper. The MTR11 turns a centre pinion that drives two opposed racks, so both jaws move together and stay centred on the piece. Straight fingers with soft rubber pads grip each piece by friction on the widest part above its neck (decided November 2026; see the [design notes](design-notes.md)). Whether the pads get a shallow V-groove is decided at the jaw stage.
 - **Requirements:** the opening clears the widest piece head with margin. The open jaws fit between neighbouring pieces at grip height (squares are 40.125 mm; jaws open to at least 29 mm (knight head 25 mm in any orientation) and close to 8 mm or less). The fingers close on the widest part above the neck of every piece type. A knight caught at an angle may be turned as the jaws close.
-- **Body:** the gear space is closed by a screwed-on bottom cover with two slots for the jaws (two M2 countersunk screws). Progress: the body block, the servo pocket, the hump hole and the gear space are modelled in `gripper_body`. Still to do: the cover, the jaws, the pinion and rack teeth, the screw holes and the mount to the Z carriage.
+- **Body:** the gear space is closed by a screwed-on bottom cover with two slots for the jaws (two M2 countersunk screws).
+- **Jaws:** two pieces each, screwed together from below with two M2 × 12 countersunk screws (option 3, December 2026; see the [design notes](design-notes.md)).
+- **Progress:** the body, the cover with its slots and both two-piece jaws (with screw holes) are modelled, and checked for overlaps open, half closed and closed. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess, fit clearances from a test print, and the mount to the Z carriage.
 - **Check:** in CAD, the open jaws clear the neighbouring pieces on a full board. Then print and test on real pieces.
 
 ## Stage 3: Z axis
@@ -46,10 +49,9 @@ The servos were measured with a ruler in November 2026 (about ±0.5 mm; see the 
 
 ## Stage 4: forearm (link 2) and elbow
 
-- **Link manufacture (lab printers).** Each link is 211.8 mm between axes. Allowing 40 mm beyond each axis to bolt to the bearing plates, a link is 291.8 mm long overall.
-  - Prototype links: PLA or PETG on the Ultimaker S5 (330 x 240 x 300 mm build volume). Fast, cheap and easy to reprint.
-  - Final links: Onyx with continuous carbon fibre on the Markforged Mark 2 (320 x 132 x 154 mm). Much stiffer and lighter at the same size. A 291.8 mm link fits. Keep the overall length to 315 mm or less, or bolt on separate end hubs.
-  - Design implication: continuous fibre is laid in flat layers, so the links should be plate-like parts printed lying flat, with the fibre running along the length. Vertical features such as the servo pocket go on the hubs.
+- **Link manufacture.** Each link is 211.8 mm between axes. Allowing 40 mm beyond each axis to bolt to the bearing plates, a link is 291.8 mm long overall, which does not fit the A1's 256 mm bed (diagonally it would allow only about 70 mm of width).
+  - Plan: a straight beam that fits the bed, with bolt-on end hubs carrying the bearing and servo mounts. PLA Matte, for stiffness.
+  - Still open: whether the lab's Markforged Mark 2 (Onyx with continuous carbon fibre, 320 mm long) is used for stiffer final beams. If so, keep the beams plate-like and printed flat, with vertical features on the hubs.
 - **Elbow:** the servo mounts on the end of link 1 with its shaft up. Link 2 rides on the second bearing. The servo horn drives link 2 through a coupling with slight radial float, so the servo shaft and the bearing don't fight over the axis.
 - **Check:** link 2 and the Z carriage clear link 1 and the shoulder hub at the full 160° fold.
 
@@ -60,7 +62,7 @@ The servos were measured with a ruler in November 2026 (about ±0.5 mm; see the 
 
 ## Stage 6: pedestal, base and electronics bay
 
-- The pedestal height now follows from the stack. The shoulder servo hangs under the top plate. The pedestal stands on the baseboard, which is `board_thickness` (24 mm) below the playing surface, so its real height to the servo body base is `pedestal_height_above_baseboard` (150.2 mm).
+- The pedestal height now follows from the stack. The shoulder servo hangs under the top plate. The pedestal stands on the baseboard, which is `board_thickness` (24 mm) below the playing surface, so its real height to the servo body base is `pedestal_height_above_baseboard` (155.2 mm).
 - The lowest 24 mm of the pedestal sits beside the wooden board, so on the board side it must stay within `board_edge_clearance` (24.5 mm) of the shoulder axis.
 - On the board side, the structure stays within about 54 mm of the shoulder axis, so the gripper can reach the nearest squares.
 - An electronics bay in the base holds the Pico and the PCA9685 Featherwing side by side (they are joined by jumper wires, not stacked), the barrel jack and the capacitor. Neither board's mounting holes suit the M3/M4 kit (M2 for the Pico, M2.5 for the Featherwing), so plan printed clip-in posts. Plan cable routes up the arm with slack loops at each joint.

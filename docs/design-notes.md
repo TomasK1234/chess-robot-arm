@@ -90,7 +90,7 @@ The MTR11 sits in the top of the body with its shaft pointing down. A pinion on 
 | `jaw_width` | 14 mm (EST) | |
 | `finger_length` | 38 mm | The king's head must fit under the body |
 | `gear_face_width` | 6 mm (EST) | Tooth stress about 9 MPa by the Lewis estimate, against roughly 30 MPa for printed PLA |
-| `rack_backing` | 3 mm (EST) | Solid material behind the rack teeth |
+| `rack_backing` | 5.7 mm (derived) | Solid material behind the rack teeth, wide enough to take a jaw screw with 2 mm of plastic all round (see option 3 below) |
 | `rack_clearance` | 0.3 mm (EST) | Sliding gap, to tune with a test print |
 | `gripper_wall` | 1.6 mm (EST) | Outer wall of the body |
 
@@ -100,14 +100,15 @@ The body height is built up from its layers, so it follows the real servo once t
 
 | Layer (bottom to top) | Thickness | Height above the grip point |
 |---|---|---|
-| Fingers | 38 mm | 0 to 38 |
-| Cover (`gripper_floor`) | 2.5 mm | 38 to 40.5 |
-| Gear space (`gear_cavity_depth` = gear plus a 0.25 mm gap above and below) | 6.5 mm | 40.5 to 47 |
-| Servo hump (`mtr11_hump_height`, GUESS) | 4 mm | 47 to 51 |
-| Servo case below its tabs (`mtr11_case_above_tabs`) | 4 mm | 51 to 55 |
-| Servo above the body (tabs and case) | 17.5 mm | 55 to 72.5 |
+| Fingers (`finger_length`) | 38 mm | 0 to 38 |
+| Jaw top bars (`jaw_bar_height`, including a 0.25 mm gap under the cover) | 5 mm | 38 to 43 |
+| Cover (`gripper_floor`) | 2.5 mm | 43 to 45.5 |
+| Gear space (`gear_cavity_depth` = gear plus a 0.25 mm gap above and below) | 6.5 mm | 45.5 to 52 |
+| Servo hump (`mtr11_hump_height`, GUESS) | 4 mm | 52 to 56 |
+| Servo case below its tabs (`mtr11_case_above_tabs`) | 4 mm | 56 to 60 |
+| Servo above the body (tabs and case) | 17.5 mm | 60 to 77.5 |
 
-So `gripper_body_height` is 17 mm (cover included) and `gripper_stack`, the grip point to the top of the servo, is 72.5 mm.
+So `gripper_body_height` is 17 mm (cover included), the cover's underside is at `cover_bottom_height = finger_length + jaw_bar_height` = 43 mm, and `gripper_stack`, the grip point to the top of the servo, is 77.5 mm. The top bars (December 2026) raised everything above them by 5 mm.
 
 The gear space is cut into the underside of the body: two rack channels and a round pinion pocket, leaving two guide blocks and a 1.6 mm wall all round.
 
@@ -117,7 +118,8 @@ The gear space is cut into the underside of the body: two rack channels and a ro
 |---|---|---|
 | `gear_cavity_depth` | `gear_face_width + 2 * gear_end_clearance` | 6.5 mm |
 | `rack_channel_inner` | `pinion_pitch_radius - gear_module - rack_clearance` | 4.7 mm |
-| `rack_channel_width` | `2.25 * gear_module + rack_backing + 2 * rack_clearance` | 5.85 mm |
+| `rack_channel_width` | `2.25 * gear_module + rack_backing + 2 * rack_clearance` | 8.55 mm |
+| `gripper_body_width` | `2 * (pinion_pitch_radius + 1.25 * gear_module + rack_backing + rack_clearance + gripper_wall)` | 29.7 mm |
 | `pinion_pocket_dia` | `2 * (pinion_pitch_radius + gear_module) + 4 * rack_clearance` | 15.2 mm |
 
 The servo pocket and hump hole are currently the exact size of the servo. A fit clearance has to be added before printing.
@@ -141,9 +143,50 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 ![Body with a bottom cover](images/body_cover_section.png)
 
 - The gear space is open underneath and closed by a flat cover plate with two slots, held by two M2 countersunk screws. The bottom `gripper_floor` (2.5 mm) of the body becomes the cover.
-- Assembly order: servo in from the top, pinion on from below, jaws in, cover on. Both parts print without supports.
-- Each jaw is one piece: a rack inside the body, a thin web through its slot in the cover, and the finger below.
-- Rejected: a one-piece body with the jaws slid in from the ends (option 2). It needs no screws, but the hidden channels are harder to model and print, and a rack that sticks cannot be eased without reprinting the body.
+- Assembly order: servo in from the top, pinion on from below, the upper jaw pieces (rack and neck) into their channels, cover on, then the lower jaw pieces (top bar and finger) screwed on from below. All parts print without supports.
+- Rejected: a one-piece body with the jaws slid in from the ends. It needs no screws, but the hidden channels are harder to model and print, and a rack that sticks cannot be eased without reprinting the body.
+
+**Jaws: top bars, and two pieces screwed together from below (option 3, December 2026).**
+
+![Gripper with the two-piece jaws](images/gripper_option3.png)
+
+- Each jaw is an L shape: a finger, a top bar under the cover, a neck through a slot in the cover, and a rack inside the body. The two top bars are half-width and pass side by side with a 0.5 mm gap (`jaw_bar_gap`). A 3 mm fillet (`jaw_root_fillet`) rounds the inside corner where the finger meets its bar.
+- **Problem found:** a one-piece jaw cannot be assembled. It is wider than its slot both above the cover (the rack) and below it (the top bar), and the slots are closed at both ends.
+- **Rejected, option 1:** a thin neck joined by glue or cross-screws. A plain plug-in joint would be worked at about 37 MPa (beyond printed PLA), two cross-screws give a safety factor of about 2 at best, and glue cannot be proven without testing.
+- **Rejected, option 2:** open-ended slots so the one-piece jaw slides in from the end. It keeps the strongest jaw, but leaves two fragile strips of cover held at one end, lets a jaw walk out of the open end if the servo overshoots, and makes it hard to set the two racks in step blind (one tooth out puts the grip 1.6 mm off-centre and cuts the 2 mm landing margin to 0.4 mm on one side). A one-piece jaw also needs supports, and has to choose between strong fingers and smooth rack teeth (below).
+- **Chosen, option 3:** split each jaw where the neck meets the top bar (42.75 mm above the grip point). The upper piece (`jaw_upper`: rack and neck) goes into the body from below before the cover; the lower piece (`jaw_lower`: top bar and finger) is screwed on from below with two M2 × 12 countersunk screws. Both are bodies of the one `gripper_jaw` component, because they always move together.
+
+![One jaw from below, showing the countersunk screw holes](images/jaw_option3_pieces.png)
+
+- **Print orientation:** the upper piece prints upright, so every layer holds the whole tooth shape; the lower piece prints on its side, so the finger's bending runs along the layers.
+
+![Why print direction matters for the rack teeth](images/rack_teeth_print_direction.png)
+
+- **Screw positions** (jaw 1, open): 14.75 mm and 6.45 mm from the gripper centre along the slide, 10.1 mm across (`jaw_screw_line`), so 8.3 mm apart. Each hole has 2 mm of plastic (`screw_wall`) to the neck ends, the neck sides, the rack's outer face and the root of its teeth, and the screw heads clear the finger by 1.2 mm.
+- **Screw loads** (servo stalled, 13 N per jaw): the joint carries $13 \times 42.75 \approx 556$ N·mm. The screw further from the pivot is pulled with about 36 N, plus about 20 N sideways from the finger's offset. An M2 machine screw cutting its own thread in PLA holds a few hundred newtons when the walls are thick enough, so the limit is splitting the plastic, which the 2 mm walls and the test print address.
+
+| Parameter | Expression | Value |
+|---|---|---|
+| `m2_pilot_dia` | 1.7 mm (EST, to confirm with a test print) | 1.7 mm |
+| `m2_clearance_dia` | 2.2 mm (EST) | 2.2 mm |
+| `m2_head_dia` | DIN 7991 countersunk head | 3.8 mm |
+| `screw_wall` | least plastic round a screw hole | 2 mm |
+| `jaw_screw_length` | M2 countersunk, overall length | 12 mm |
+| `jaw_screw_inset` | `screw_wall + m2_pilot_dia / 2` | 2.85 mm |
+| `jaw_screw_line` | `rack_tip_offset + 2.25 * gear_module + screw_wall + m2_pilot_dia / 2` | 10.1 mm |
+| `jaw_neck_thickness` | `m2_pilot_dia + 2 * screw_wall` | 5.7 mm |
+| `cover_slot_width` | `jaw_neck_thickness + 2 * rack_clearance` | 6.3 mm |
+| `cover_ledge` | `jaw_screw_line - cover_slot_width / 2 - rack_channel_inner` | 2.25 mm |
+| `rack_length` | channel length less the travel and a gap at each end | 24.2 mm |
+| `jaw_neck_length` | 14 mm (EST) | 14 mm |
+
+- **Body width and neighbours:** the thicker rack makes the body 29.7 mm across the jaws (was 24.3 mm). `gripper_body_margin` now measures the body corner against the widest head (the knight's 25 mm) rather than a base, because the body is always at least 62 mm above the board. It leaves **1.1 mm** after the 2 mm landing error. The queen and knight overall heights have not been measured, so this should be confirmed.
+- **Forces on one jaw** (free body diagram, servo stalled): the piece and pinion each push with 13 N, 48.75 mm apart, so the body ceiling and the cover each push back with about $\frac{13 \times 48.75}{24.2} \approx 26$ N at opposite ends of the rack. Friction at those guides means only about 45 to 55 % of the rack force reaches the piece; holding a 60 g king (friction 0.5, safety factor 3) needs about 24 to 30 % of the MTR11's stall torque.
+
+![Forces on one jaw](images/jaw_forces.png)
+
+- **Stresses** at 13 N: finger root about 8.5 MPa (5 mm thick; 3 mm would be 23.5 MPa), top bar about 14 MPa. Printed PLA Matte is about 30 MPa along the layers and 22 MPa across them (Bambu data sheet); PETG about 34 and 23 MPa and tougher. Plan: PETG for the jaws and pinion, PLA Matte for stiff parts.
+- Fallback if the grip proves too weak: lay the servo on its side so the racks line up with the fingers (a body redesign).
 
 ## 2. Reachability
 
@@ -214,13 +257,13 @@ The stack is now built from the top down in `arm_layout` parameters. Chess set v
 | Level | Parameter | Expression | Value |
 |---|---|---|---|
 | Carried piece base | `lift_height` | `king_height + carry_clearance` | 82 mm |
-| Underside of link 2 | `link2_bottom` | `lift_height + grip_height_max + gripper_stack + z_clearance` | 201.5 mm |
-| Top of link 1 | `link1_top` | `link2_bottom - bearing_thickness` | 193.6 mm |
-| Underside of link 1 | `link1_bottom` | `link1_top - link_thickness` | 185.6 mm |
-| Top of pedestal plate | `shoulder_plate_top` | `link1_bottom - bearing_thickness` | 177.7 mm |
-| Shoulder servo body base | `pedestal_height` | `shoulder_plate_top - top_plate_thickness - mtr7_height` | 126.2 mm |
+| Underside of link 2 | `link2_bottom` | `lift_height + grip_height_max + gripper_stack + z_clearance` | 206.5 mm |
+| Top of link 1 | `link1_top` | `link2_bottom - bearing_thickness` | 198.6 mm |
+| Underside of link 1 | `link1_bottom` | `link1_top - link_thickness` | 190.6 mm |
+| Top of pedestal plate | `shoulder_plate_top` | `link1_bottom - bearing_thickness` | 182.7 mm |
+| Shoulder servo body base | `pedestal_height` | `shoulder_plate_top - top_plate_thickness - mtr7_height` | 131.2 mm |
 
-Inputs: `grip_height_min` 19 mm (pawn neck, measured), `grip_height_max` 42 mm (king neck, measured), `gripper_stack` 72.5 mm (now derived: `finger_length + gripper_body_height + mtr11_tab_height + mtr11_tab_thickness`, the grip point to the top of the gripper servo; it was a 35 mm guess, so every level rose by 37.5 mm when the gripper was laid out), `link_thickness` 8 mm (EST), `top_plate_thickness` 6 mm (EST).
+Inputs: `grip_height_min` 19 mm (pawn neck, measured), `grip_height_max` 42 mm (king neck, measured), `gripper_stack` 77.5 mm (now derived: `cover_bottom_height + gripper_body_height + mtr11_tab_height + mtr11_tab_thickness`, the grip point to the top of the gripper servo; it was a 35 mm guess, so every level rose by 37.5 mm when the gripper was laid out, and by another 5 mm when the jaw top bars were added), `link_thickness` 8 mm (EST), `top_plate_thickness` 6 mm (EST).
 
 Each piece is gripped at its own height, from a calibration table. The measured neck heights are the design inputs; with straight fingers the contact is on the head just above the neck. The Z axis therefore has to travel from gripping a pawn at the board up to carrying a king: `z_travel = lift_height + grip_height_max - grip_height_min`, now **105 mm**. That is more than the 80 mm in the first pass, which assumed one grip height for every piece. A rack and pinion on a 180° servo needs a pinion pitch radius of about 33 mm for that travel.
 
@@ -228,12 +271,12 @@ The Z guide rods are planned to be fixed to the gripper carriage and slide throu
 
 Checks built into the parameters:
 
-- `elbow_servo_clearance = link1_bottom - mtr7_height - king_height`, currently 63.1 mm. If the elbow servo hangs under link 1, it clears a standing king.
-- `link_overall_length = link1_length + 2 * link_end_margin`, currently 291.8 mm. It must stay within `print_max_length` (315 mm, Markforged Mark 2).
+- `elbow_servo_clearance = link1_bottom - mtr7_height - king_height`, currently 68.1 mm. If the elbow servo hangs under link 1, it clears a standing king.
+- `link_overall_length = link1_length + 2 * link_end_margin`, currently 291.8 mm. `print_max_length` is still 315 mm (the lab's Markforged Mark 2). The parts are now printed on a Bambu Lab A1 (256 mm build volume), where a 291.8 mm link does not fit, so the links will be split into a beam and bolt-on end hubs. The check is updated at the link stage.
 - `shoulder_keepout_radius = bearing_size / 2 * sqrt(2)`, currently 53.9 mm. The bearing's corner sweep; structure on the board side stays inside it.
 - `board_edge_clearance = base_setback - board_border`, currently 24.5 mm. Shoulder axis to the near edge of the wooden board; the pedestal front must stay inside it below the playing surface (its bottom 24 mm).
 
-The laser-cut baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm, and is drawn in the `baseboard` sketch. Both now include `board_border`, so the whole wooden board and the capture strips beside it fit on the baseboard. Its top face is `board_thickness` (24 mm) below the playing surface, on `plane_baseboard_top`. The pedestal stands on it, so the shoulder servo body base is `pedestal_height_above_baseboard = pedestal_height + board_thickness` = **150.2 mm** above the baseboard.
+The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm (a shop-cut 9 mm MDF or plywood panel; no laser cutter needed), and is drawn in the `baseboard` sketch. Both now include `board_border`, so the whole wooden board and the capture strips beside it fit on the baseboard. Its top face is `board_thickness` (24 mm) below the playing surface, on `plane_baseboard_top`. The pedestal stands on it, so the shoulder servo body base is `pedestal_height_above_baseboard = pedestal_height + board_thickness` = **155.2 mm** above the baseboard.
 
 ## 6. Alternatives considered
 
@@ -255,7 +298,11 @@ The laser-cut baseboard is `baseboard_width` x `baseboard_depth`, currently 519 
 - [ ] Re-measure both servos with calipers, or print a test-fit pocket, before printing anything that holds a servo. Add a fit clearance to the servo pocket and hump hole.
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
-- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body is in progress; the cover, jaws, pinion and rack teeth are still to do.
+- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, the servo tab screws and the mount to the Z carriage.
+- [ ] Print a test piece before the gripper: MTR11 pocket and hump hole sizes, a sliding tab in slots with 0.2, 0.3 and 0.4 mm gaps, and M2 pilot holes of 1.6, 1.7 and 1.8 mm plus a 2.2 mm clearance hole. Feed the results back into `rack_clearance`, `m2_pilot_dia` and `m2_clearance_dia`.
+- [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.1 mm spare beside a neighbouring knight's head.
+- [ ] Split the links for the 256 mm Bambu A1 bed (beam plus bolt-on end hubs), or decide whether the lab's Markforged printer is still an option.
+- [ ] Decide the baseboard at the start of the pedestal stage: a shop-cut 9 mm panel with printed corner stops (preferred) or a desk clamp with no baseboard.
 - [ ] Carried forward to the Z axis: space the guide bushings about 37 mm apart.
 - [ ] Carried forward to the pedestal: design it as a closed tube.
 - [ ] Parked: capture strips on both sides of the board, or on the elbow side only.

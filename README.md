@@ -83,7 +83,7 @@ The arm skeleton was drawn in CAD with both link lengths locked and dragged to t
 | Parametric CAD layout | Done |
 | Shoulder pedestal and bearing mount | In progress |
 | Links, elbow and Z mechanism | Not started |
-| Gripper | Not started |
+| Gripper | In progress (body, cover and two-piece jaws modelled; not yet printed) |
 | Electronics and wiring | Not started |
 | Firmware | Not started |
 | Vision | Not started |

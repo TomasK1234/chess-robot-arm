@@ -20,6 +20,12 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - `arm_layout` converted from an Assembly design to a Hybrid design so printed parts can live inside it
 - Gripper jaws now grip each piece by friction on its head, not on the neck
 - Bill of materials: arrived parts marked as owned; M2 and M2.5 screws, soft rubber jaw pads, heat-shrink, cable ties and rubber feet added; reminders and a lab checklist added
+- Jaws split into two pieces (rack and neck; top bar and finger) joined from below by two M2 × 12 countersunk screws; neck 5.7 mm, rack backing 5.7 mm, cover slots 6.3 mm, gripper body 29.7 mm across
+- Jaw top bars raise the stack by 5 mm: grip point to gripper servo top 77.5 mm, underside of link 2 206.5 mm, pedestal 131.2 mm (155.2 mm above the baseboard)
+- `gripper_body_margin` now checks the body corner against the widest head rather than a base
+- Parts are printed on a Bambu Lab A1 (256 mm) in PLA Matte or PETG; links to be split into a beam and bolt-on hubs
+- Baseboard is a shop-cut 9 mm MDF or plywood panel with printed corner stops instead of a laser-cut sheet
+- Bill of materials: M2/M2.5/M3 countersunk screw kit ordered
 
 ### Added
 
@@ -36,6 +42,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Gripper layout: rack and pinion with a 12-tooth, module 1 pinion, and the layer stack that sets the body height
 - Gripper body component (`gripper_body`): block, servo pocket, hump hole and gear space
 - Gripper decisions: straight fingers with friction pads, and a screwed-on bottom cover
+- Gripper cover (`gripper_cover`) with two jaw slots, and two-piece jaws (`gripper_jaw`) with countersunk screw holes
+- Teaching diagrams for the jaw design (free body diagram, section check, screw head types) in `docs/images`
 
 ### Fixed
 
