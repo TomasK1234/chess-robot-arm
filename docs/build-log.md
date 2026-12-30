@@ -4,6 +4,13 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Servo tab screw holes
+
+- **Worked out the depth limit:** the near tab hole sits just outside the pinion pocket, which only starts 8 mm below the top of the body, so the hole must stop above that. With the 2 mm tab and 0.75 mm spare under the tip, M2 × 8 is the longest screw that fits (6.75 mm deep, 1.25 mm of plastic left). A new check parameter, `tab_pilot_clearance`, goes negative if a longer screw is chosen.
+- **Modelled both pilot holes** (1.9 mm, flat-bottomed), placed from the tab-hole parameters so they move when the servo is measured. Use flat-underside screws (pan head or the servo's own), not countersunk, so the tab does not crack.
+- Checked: all features healthy, neither hole breaks into a pocket, and both follow a change in the hole spacing.
+- Set a standard visibility in Fusion: all parts and the MTR7 reference shown, layout sketches shown, construction planes and the sketches inside parts hidden. The STEP and STL exports now include the body.
+
 ### Servo tab ear
 
 - **Found a problem:** the MTR11's far tab hole lands about 19 mm from the shaft, but the body ended at 19.5 mm, so the screw would break out of the end.

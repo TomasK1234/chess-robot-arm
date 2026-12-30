@@ -211,7 +211,6 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 - **Chosen: an ear** under the far tab only, full body height, drawn in `body_outline` and made by the same `body_block` extrusion. Full height means it is strongest and prints without supports whichever way up the body goes; a shelf would only have saved about 0.25 g.
 - Width 11.5 mm, the same as the servo (`body_ear_width = mtr11_body_width`), so it supports the whole tab and allows for a hole that is not quite centred. Its corner is 22.7 mm from the piece centre, inside the body's own corners (24.6 mm), so it changes nothing beside neighbouring pieces; `gripper_body_margin` stays 1.05 mm.
 - Knock-on effect: the ear uses the middle of the +x end face, so the gripper's mount to the Z carriage has to go on the long sides or the top.
-- The near tab hole (about 8.5 mm from the shaft on the other side) is only about 1.25 mm from the servo pocket, and a screw longer than about 6 mm would break into the pinion pocket. It needs a short screw; to be settled with the tab screw holes.
 - Checked: all 43 timeline steps healthy, body one solid (409 mm³ larger), no overlaps with the jaws open, half closed or closed, 2 mm of plastic past the pilot hole. Changing `mtr11_tab_hole_spacing` to 28.5 mm moved the ear end to 22.45 mm by itself.
 
 | Parameter | Expression | Value |
@@ -220,6 +219,26 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 | `mtr11_tab_hole_offset` | `mtr11_body_length / 2 - mtr11_shaft_from_end + mtr11_tab_hole_spacing / 2` | 19 mm |
 | `body_ear_reach` | `mtr11_tab_hole_offset + screw_wall + m2_pilot_dia / 2` | 21.95 mm |
 | `body_ear_width` | `mtr11_body_width` | 11.5 mm |
+
+**Servo tab screw holes (December 2026).**
+
+![Servo tab pilot holes](images/servo_tab_pilots.png)
+
+- Two M2 pilot holes (`servo_tab_pilot`), 1.9 mm, flat-bottomed, on the centre line at the tab holes: 19 mm (on the ear) and 8.5 mm the other side of the shaft. Sketch `servo_tab_points` places them from `mtr11_tab_hole_offset` and `mtr11_tab_hole_spacing`, so they move when the servo is measured.
+- Screws: **M2 × 8 with a flat-underside head** (pan head, or the screws that come with the servo). A countersunk head would wedge into the tab's plain hole and could crack it.
+- Depth: the screw passes through the 2 mm tab, so 6 mm goes into the body, plus 0.75 mm spare under the tip: $8 - 2 + 0.75 = 6.75$ mm. The holes stop at z = 53.25 mm.
+- Limit: the near hole's edge is 7.55 mm from the shaft and the pinion pocket reaches 7.4 mm, but only below z = 52 mm, so the hole must stop above that. `tab_pilot_clearance` checks it (1.25 mm now; an M2 × 10 would make it −0.75 mm). M2 × 8 is the longest screw that fits.
+
+![Depth of the tab screw holes](images/tab_screw_depth_section.png)
+
+- Both holes are 1.55 mm from the ends of the servo pocket (1.25 mm once the 0.3 mm fit gap is added), under the 2 mm rule. Accepted because the servo case fills the pocket and backs up that wall; the servo-pocket test print will confirm it.
+- Checked: all 45 timeline steps healthy; the body lost exactly the volume of two 6.75 mm deep holes, so neither breaks into a pocket; 2 mm of plastic past the far hole; the holes follow a change in `mtr11_tab_hole_spacing`.
+
+| Parameter | Expression | Value |
+|---|---|---|
+| `servo_screw_length` | M2, flat-underside head | 8 mm |
+| `servo_screw_pilot_depth` | `servo_screw_length - mtr11_tab_thickness + 0.75 mm` | 6.75 mm |
+| `tab_pilot_clearance` | `gripper_body_height - gripper_floor - gear_cavity_depth - servo_screw_pilot_depth` (check, must stay positive) | 1.25 mm |
 
 ### Test print (December 2026)
 
@@ -365,7 +384,7 @@ The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm
 - [ ] Re-measure both servos with calipers, or print a test-fit pocket, before printing anything that holds a servo. Add a fit clearance to the servo pocket and hump hole.
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
-- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, the servo tab screws and the mount to the Z carriage. The ear under the far servo tab is modelled (December 2026).
+- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, and the mount to the Z carriage. The ear under the far servo tab and the two tab pilot holes are modelled (December 2026).
 - [x] Print test pieces for the sliding gap and the M2 holes (two rounds, December 2026): `rack_clearance` 0.2 mm, `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm.
 - [ ] Print a servo-pocket test (MTR11 pocket and hump hole) once the servo has been measured with calipers.
 - [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.05 mm spare beside a neighbouring knight's head.
