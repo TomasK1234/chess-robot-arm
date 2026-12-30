@@ -4,6 +4,13 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Servo fit
+
+- **Switched the MTR11 sizes to the TowerPro SG90 datasheet** (22.7 x 12.2 mm case, 32.3 mm tab span, 27 mm tab holes). The ruler said 22.5 x 11.5 mm; the width disagrees by 0.7 mm. Using the larger figures means any error leaves the pocket loose, which tape fixes, rather than tight, which needs filing next to thin walls.
+- **Added a 0.15 mm fit gap each side** of the servo pocket and hump hole: about 0.1 mm of real gap plus about 0.05 mm for the pocket printing small. Tighter than the jaws' 0.2 mm sliding gap, because the servo never moves and a snug pocket takes the twist when gripping.
+- **Dropped the separate servo-pocket test print.** The first gripper print, needed anyway to test the jaws and pinion, doubles as the fit test; a body reprint is about 14 g.
+- Checked: everything rebuilt; the tab holes and ear moved with the new sizes; the walls between the tab holes and the pocket are now 1.05 mm, accepted because the servo case backs them up.
+
 ### Servo tab screw holes
 
 - **Worked out the depth limit:** the near tab hole sits just outside the pinion pocket, which only starts 8 mm below the top of the body, so the hole must stop above that. With the 2 mm tab and 0.75 mm spare under the tip, M2 × 8 is the longest screw that fits (6.75 mm deep, 1.25 mm of plastic left). A new check parameter, `tab_pilot_clearance`, goes negative if a longer screw is chosen.

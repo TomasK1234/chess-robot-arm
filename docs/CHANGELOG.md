@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Changed
 
+- MTR11 case length, width, tab span and tab hole spacing taken from the TowerPro SG90 datasheet (22.7, 12.2, 32.3, 27 mm) instead of ruler readings; separate servo-pocket test print dropped
 - Layout resized to the measured chess set: 321 mm playing area, 77 mm king, measured grip heights (links 211.8 mm between axes)
 - Baseboard size now includes the 29 mm board border
 - Baseboard drawn 24 mm (`board_thickness`) below the playing surface, on the new plane `plane_baseboard_top`; new parameter `pedestal_height_above_baseboard` (112.7 mm)
@@ -50,6 +51,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Jaw pad pockets (12 x 8 x 0.5 mm with a 1 mm rim) and pad parameters; 1 mm neoprene foam pads ordered
 - Ear under the far MTR11 mounting tab (full body height, 11.5 mm wide, reaching 21.95 mm) so its screw keeps 2 mm of plastic; parameters `mtr11_tab_hole_spacing`, `mtr11_tab_hole_offset`, `body_ear_reach`, `body_ear_width`
 - MTR11 tab pilot holes (M2 × 8, 6.75 mm deep, flat-bottomed) with the check parameter `tab_pilot_clearance`; parameters `servo_screw_length`, `servo_screw_pilot_depth`
+- `servo_fit_gap` (0.15 mm each side) on the MTR11 pocket and hump hole
 
 ### Fixed
 

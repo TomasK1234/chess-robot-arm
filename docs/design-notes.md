@@ -67,6 +67,8 @@ Measured with a ruler, about ±0.5 mm. That is enough for layout. Before printin
 | H | Top of case to the shaft tip | 7 | 7.5 |
 | | Overall height (measured separately) | about 28.5 | about 45 |
 
+**MTR11 now uses the TowerPro SG90 datasheet (December 2026)** for the case length (22.7 mm), width (12.2 mm), tab span (32.3 mm) and tab hole spacing (27 mm), because the ruler and datasheet disagree by up to 0.7 mm and a pocket that is too big is easier to fix (tape round the case) than one that is too small (filing next to thin walls). The ruler values above are kept for the record; calipers will settle it.
+
 Still guesses, to be measured: the round hump around each shaft (MTR11: 4 mm tall and 11.5 mm across; MTR7: 2.5 mm tall and 13 mm across), the spline diameters (MTR11 4.8 mm, MTR7 6 mm) and the screw holes in the tabs.
 
 Both reference models (`MTR11_reference`, `MTR7_reference`) now follow these values, with parameters named `mtr11_*` and `mtr7_*`. In both, the origin is on the shaft axis at the top face of the mounting tabs, with +Z towards the shaft tip. `MTR11_reference` was rebuilt from scratch. `MTR7_reference` was reshaped in place, because the `Rigid 1` joint in `arm_layout` is attached to the tip of its shaft. The old MTR7 placeholder was 48.5 mm tall, with the shaft 19.5 mm from the end.
@@ -122,7 +124,7 @@ The gear space is cut into the underside of the body: two rack channels and a ro
 | `gripper_body_width` | `2 * (pinion_pitch_radius + 1.25 * gear_module + rack_backing + rack_clearance + gripper_wall)` | 29.9 mm |
 | `pinion_pocket_dia` | `2 * (pinion_pitch_radius + gear_module) + 4 * rack_clearance` | 14.8 mm |
 
-The servo pocket and hump hole are currently the exact size of the servo. A fit clearance has to be added before printing.
+The servo pocket and hump hole have a fit gap of `servo_fit_gap` = 0.15 mm each side (see the servo fit section below).
 
 ### Gripper decisions (November 2026)
 
@@ -209,16 +211,16 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 
 - **Rejected:** lengthening the whole body (corners about 27 mm from the piece centre, past the limit), and a single screw plus a printed clip.
 - **Chosen: an ear** under the far tab only, full body height, drawn in `body_outline` and made by the same `body_block` extrusion. Full height means it is strongest and prints without supports whichever way up the body goes; a shelf would only have saved about 0.25 g.
-- Width 11.5 mm, the same as the servo (`body_ear_width = mtr11_body_width`), so it supports the whole tab and allows for a hole that is not quite centred. Its corner is 22.7 mm from the piece centre, inside the body's own corners (24.6 mm), so it changes nothing beside neighbouring pieces; `gripper_body_margin` stays 1.05 mm.
+- As wide as the servo (`body_ear_width = mtr11_body_width`, first 11.5 mm, now 12.2 mm from the datasheet), so it supports the whole tab and allows for a hole that is not quite centred. Its corner is about 22.7 mm from the piece centre, inside the body's own corners (24.6 mm), so it changes nothing beside neighbouring pieces; `gripper_body_margin` stays 1.05 mm.
 - Knock-on effect: the ear uses the middle of the +x end face, so the gripper's mount to the Z carriage has to go on the long sides or the top.
 - Checked: all 43 timeline steps healthy, body one solid (409 mm³ larger), no overlaps with the jaws open, half closed or closed, 2 mm of plastic past the pilot hole. Changing `mtr11_tab_hole_spacing` to 28.5 mm moved the ear end to 22.45 mm by itself.
 
 | Parameter | Expression | Value |
 |---|---|---|
-| `mtr11_tab_hole_spacing` | EST from online SG90 drawings; measure with calipers | 27.5 mm |
+| `mtr11_tab_hole_spacing` | TowerPro SG90 datasheet (was 27.5 mm); confirm with calipers | 27 mm |
 | `mtr11_tab_hole_offset` | `mtr11_body_length / 2 - mtr11_shaft_from_end + mtr11_tab_hole_spacing / 2` | 19 mm |
 | `body_ear_reach` | `mtr11_tab_hole_offset + screw_wall + m2_pilot_dia / 2` | 21.95 mm |
-| `body_ear_width` | `mtr11_body_width` | 11.5 mm |
+| `body_ear_width` | `mtr11_body_width` | 12.2 mm |
 
 **Servo tab screw holes (December 2026).**
 
@@ -231,7 +233,7 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 
 ![Depth of the tab screw holes](images/tab_screw_depth_section.png)
 
-- Both holes are 1.55 mm from the ends of the servo pocket (1.25 mm once the 0.3 mm fit gap is added), under the 2 mm rule. Accepted because the servo case fills the pocket and backs up that wall; the servo-pocket test print will confirm it.
+- With the datasheet sizes and the fit gap, both holes are 1.05 mm from the ends of the servo pocket, under the 2 mm rule (about two and a half printed lines). Accepted because the servo case fills the pocket and backs up that wall; the first gripper print will show whether it holds.
 - Checked: all 45 timeline steps healthy; the body lost exactly the volume of two 6.75 mm deep holes, so neither breaks into a pocket; 2 mm of plastic past the far hole; the holes follow a change in `mtr11_tab_hole_spacing`.
 
 | Parameter | Expression | Value |
@@ -239,6 +241,16 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 | `servo_screw_length` | M2, flat-underside head | 8 mm |
 | `servo_screw_pilot_depth` | `servo_screw_length - mtr11_tab_thickness + 0.75 mm` | 6.75 mm |
 | `tab_pilot_clearance` | `gripper_body_height - gripper_floor - gear_cavity_depth - servo_screw_pilot_depth` (check, must stay positive) | 1.25 mm |
+
+**Servo fit (December 2026).**
+
+![Servo pocket with the fit gap](images/servo_pocket_fit_top.png)
+
+- `servo_fit_gap` = 0.15 mm each side of the servo pocket and round the hump hole: about 0.1 mm of real gap (snug, but goes in by hand) plus about 0.05 mm because the pocket prints small. Large openings shrank much less than small holes in the test prints (slots 0.04 to 0.09 mm across), and the servo case is bought, so only the pocket shrinks.
+- Tighter than the 0.2 mm sliding gap because the servo never moves: a snug pocket takes the twist when the jaws squeeze a piece, rather than leaving it to the two tab screws.
+- Pocket now 23.0 x 12.5 mm (x from -6.15 to 16.85 mm, shaft unchanged), hump hole 11.8 mm. The tab holes moved to -8.15 and 18.85 mm and the ear to 21.8 mm with the datasheet sizes. Pocket depth unchanged: deepening it would also push the hump hole into the ceiling the racks slide against; it waits for a caliper measurement.
+- No separate servo-pocket test print: the first gripper print (needed anyway to test the jaws and pinion) is the test. If the pocket is loose, wrap tape round the case; if it is tight, reprint the body (about 14 g, roughly an hour).
+- Checked: all 45 timeline steps healthy, body one solid, no overlaps with the jaws or cover, both tab holes blind (`tab_pilot_clearance` 1.25 mm), 2 mm past the far hole, `mtr11_envelope_margin` 1.45 mm, `gripper_body_margin` 1.05 mm.
 
 ### Test print (December 2026)
 
@@ -380,13 +392,13 @@ The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm
 ## 7. Open questions
 
 - [x] Measure the real MTR7 and MTR11 servos (by ruler; see the measured servos table in section 1).
-- [ ] Measure the MTR11 hump height (flat top of the case to the top of the round raised part around the shaft) and hump diameter. Then the same on the MTR7, the spline diameters and the tab screw holes (the MTR11 tab hole spacing is an online SG90 estimate, 27.5 mm, in `mtr11_tab_hole_spacing`).
-- [ ] Re-measure both servos with calipers, or print a test-fit pocket, before printing anything that holds a servo. Add a fit clearance to the servo pocket and hump hole.
+- [ ] Measure the MTR11 hump height (flat top of the case to the top of the round raised part around the shaft) and hump diameter. Then the same on the MTR7, the spline diameters and the tab screw holes (the MTR11 case and tab sizes now come from the SG90 datasheet; confirm them).
+- [ ] Re-measure both servos with calipers. The MTR11 pocket has its fit gap (0.15 mm); the first gripper print is the fit test.
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
-- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, and the mount to the Z carriage. The ear under the far servo tab and the two tab pilot holes are modelled (December 2026).
+- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, and the mount to the Z carriage. The pad pockets, the ear under the far servo tab, the two tab pilot holes and the servo fit gap are modelled (December 2026).
 - [x] Print test pieces for the sliding gap and the M2 holes (two rounds, December 2026): `rack_clearance` 0.2 mm, `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm.
-- [ ] Print a servo-pocket test (MTR11 pocket and hump hole) once the servo has been measured with calipers.
+- [x] ~~Print a servo-pocket test~~ Dropped: the first gripper print is the servo fit test (tape if loose, reprint the body if tight).
 - [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.05 mm spare beside a neighbouring knight's head.
 - [ ] Split the links for the 256 mm Bambu A1 bed (beam plus bolt-on end hubs), or decide whether the lab's Markforged printer is still an option.
 - [ ] Decide the baseboard at the start of the pedestal stage: a shop-cut 9 mm panel with printed corner stops (preferred) or a desk clamp with no baseboard.
