@@ -22,7 +22,7 @@ Prices are approximate UK prices including VAT, checked October to November 2026
 | M3 heat-set inserts | about 100 | Threads in printed parts | Check lab stock first; YAMXIN 100-piece if needed | £7.99 | Planned (before first prototype) |
 | 18 to 20 AWG hook-up wire | short length | Supply wiring | Check lab stock first | about £3 | Planned (if none to hand) |
 | Heat-shrink tubing and cable ties | assorted | Insulating the inline diode and supply joints; tidying cables | Probably lab stock. Added November 2026 | n/a | Planned (lab stock) |
-| Thin self-adhesive soft rubber or neoprene sheet, about 1 mm (a soft grade, not a hard sheet) | small piece | Jaw pads. Required: the jaws hold each piece by friction on its head, and soft rubber keeps the servo from being forced to stall. Recessed into the fingers | Check lab stock first. Added November 2026 | to be decided | Planned (before the gripper is tested) |
+| CRH Supplies 1 mm self-adhesive neoprene foam sheet (smallest size) | 1 | Jaw pads, cut 11 x 7 mm and stuck into 0.5 mm pockets in the fingers. Soft foam grips the curved heads and keeps the servo from stalling hard | crhsupplies.com (neoprene-epdm-foam-sheeting). Backup if it wears quickly: Rubber Stuff 1 mm solid SBR sheet, 65 Shore A | from £4.49 | Ordered (December 2026) |
 | Servo extension leads | to be decided | Elbow, Z and gripper leads to the base | Lengths set by the cable routing in CAD; buy ready-made or crimp to length. Rough estimate: three leads of 300 to 600 mm (the gripper lead runs about 575 mm plus slack) | about £2 to £2.50 each | Deferred (until the cable routing is designed) |
 | USB webcam | 1 | Overhead vision | Any 1080p USB webcam, for example Trust Tanor (Argos). It has a clip mount, so no separate stand is planned; where it clips is decided at the vision stage | £17 to £20 | Deferred (vision stage) |
 | Z-axis guide rods and bushings | to be decided | Z axis | Depends on the Z design. Rough estimate: two steel rods, 3 to 6 mm in diameter and 180 to 200 mm long; the diameter is a weight-against-stiffness decision | to be decided | Deferred (until the Z axis is designed) |
@@ -38,7 +38,7 @@ Nothing in this section is ordered yet. Each item is raised again when the proje
 
 ### When to think about each purchase
 
-- **Before the gripper is printed:** the rubber sheet for the jaw pads. (The M2 screw kit is ordered.)
+- **Before the gripper is printed:** nothing left: the M2 screw kit and the pad foam are ordered.
 - **Once the Z axis is designed:** the guide rods and bushings (diameter and length come from the design).
 - **Once the cable routing is designed:** the servo extension leads (lengths come from the routing).
 - **Before the first prototype is assembled:** the M3/M4 screw kit and the M3 heat-set inserts, unless the lab has them.
@@ -54,7 +54,6 @@ On the first visit to solder or print, check what the lab stocks, so that only t
 - M3 heat-set inserts, and a soldering-iron tip for fitting them.
 - A 1N5817 diode (a 1N4001 also works).
 - 18 to 20 AWG hook-up wire, heat-shrink tubing and cable ties.
-- Thin soft rubber or neoprene sheet, about 1 mm, ideally self-adhesive.
 - Steel rod, 3 to 6 mm in diameter, and bushings to match.
 - Servo extension leads, or a crimp tool and connectors for making them to length.
 - Calipers to borrow, for the servo pockets and the bearing hole pattern.

@@ -4,6 +4,13 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Jaw pads
+
+- **Chose and ordered the pad material:** 1 mm self-adhesive neoprene foam from CRH Supplies.
+- **Designed the pad pockets:** 12 x 8 mm, 0.5 mm deep, with a 1 mm rim so the pad edges cannot catch. The pad stands 0.5 mm proud, so the plastic never touches a piece in normal use. Pads are cut 11 x 7 mm, leaving room for scissor error. The fingertip grew 1 mm to fit the bottom rim.
+- **Kept the fingers in place,** so the pads are 28 mm apart when open (1.5 mm landing allowance beside a knight head) rather than widening the gripper and losing spare beside the neighbouring pieces.
+- Checked: all features healthy, no overlaps open, half closed or closed, margins unchanged.
+
 ### Test prints: hole sizes and sliding gap
 
 - **Printed two rounds of test pieces** on the A1 in PETG Matte: a screw block copying the upper jaw piece, a bar strip copying the top bar, and a slot plate copying the cover, with dots marking each size.

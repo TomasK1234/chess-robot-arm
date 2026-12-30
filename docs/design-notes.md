@@ -188,6 +188,16 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 - **Stresses** at 13 N: finger root about 8.5 MPa (5 mm thick; 3 mm would be 23.5 MPa), top bar about 14 MPa. Printed PLA Matte is about 30 MPa along the layers and 22 MPa across them (Bambu data sheet); PETG about 34 and 23 MPa and tougher. Plan: PETG for the jaws and pinion, PLA Matte for stiff parts.
 - Fallback if the grip proves too weak: lay the servo on its side so the racks line up with the fingers (a body redesign).
 
+**Jaw pads (December 2026).**
+
+![Pad pocket in the finger](images/jaw_pad_pocket.png)
+
+- Material: 1 mm self-adhesive neoprene foam (CRH Supplies, ordered). It squashes by about a quarter under light pressure and by about half under firm pressure, so it grips the curved heads and keeps the servo from stalling hard.
+- Each finger has a pocket 12 x 8 mm (`pad_pocket_width` x `pad_height`), 0.5 mm deep (`pad_recess_depth`), centred on the grip point, with a 1 mm rim (`pad_rim`) all round so the pad's edges cannot catch and peel. The fingertip was lengthened by 1 mm (to 5 mm below the grip point) to make room for the bottom rim; the lowest fingertip is still 14 mm above the board when gripping a pawn.
+- Cut each pad 11 x 7 mm (`pad_cut_width` x `pad_cut_height`), leaving 0.5 mm spare all round for scissor cutting.
+- The pad stands 0.5 mm proud (`pad_protrusion`). At a normal grip it squashes about 0.3 mm, so the plastic never touches the piece; at a full stall the plastic may just touch.
+- The fingers stay where they were (option A): `jaw_open` is still the 29 mm gap between the fingers, and the pads are `pad_gap_open` = 28 mm apart when open and `pad_gap_closed` = 6 mm when closed. That leaves 1.5 mm landing allowance beside a 25 mm knight head, and keeps the body's 1.05 mm spare beside a neighbouring knight. Moving the fingers out instead would have cut that spare to about 0.65 mm.
+
 ### Test print (December 2026)
 
 ![Test print in CAD](images/test_print_cad.png)
