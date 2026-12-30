@@ -4,6 +4,13 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Test prints: hole sizes and sliding gap
+
+- **Printed two rounds of test pieces** on the A1 in PETG Matte: a screw block copying the upper jaw piece, a bar strip copying the top bar, and a slot plate copying the cover, with dots marking each size.
+- **Round 1** showed that small holes print about 0.2 mm under size: only the largest pilot hole (1.8 mm) and clearance hole (2.3 mm) took an M2 screw. The block slid freely through every slot, and caliper readings showed the block and slots shrink by about the same amount, so drawn gaps are real gaps.
+- **Round 2** settled it: pilot holes drawn at 1.9 mm clamp the joint with no bulging (2.1 mm spins loose), clearance holes drawn at 2.4 mm pass the screw freely, and a 0.2 mm sliding gap moves freely (0.1 mm binds). An apparent bulging problem in round 1 turned out to be the cone-shaped screw head wedging into the block's flat top, which cannot happen in the real jaw.
+- **Applied to `arm_layout`:** `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm, `rack_clearance` 0.2 mm. The neck grew to 5.9 mm and the body to 29.9 mm; the slots stayed 6.3 mm. Everything rebuilt, nothing overlaps in any jaw position, every hole keeps 2 mm of plastic, and the body still clears a neighbouring knight by 1.05 mm. Rechecking the screw load with the real positions gives about 47 N on the more loaded screw (an earlier estimate said 36 N).
+
 ### Gripper jaws: two pieces screwed together, printer and baseboard plans
 
 - **Added the cover and the jaws.** The cover (`gripper_cover`) closes the gear space and has a slot for each jaw. Each jaw (`gripper_jaw`, used twice) is an L shape: a finger, a top bar under the cover, a neck through the slot and a rack inside the body. The top bars are half-width and pass side by side, which raised everything above the fingers by 5 mm: the grip point to the top of the gripper servo is now 77.5 mm, the underside of link 2 is at 206.5 mm and the pedestal is 131.2 mm above the playing surface (155.2 mm above the baseboard).

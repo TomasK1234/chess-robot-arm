@@ -26,6 +26,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Parts are printed on a Bambu Lab A1 (256 mm) in PLA Matte or PETG; links to be split into a beam and bolt-on hubs
 - Baseboard is a shop-cut 9 mm MDF or plywood panel with printed corner stops instead of a laser-cut sheet
 - Bill of materials: M2/M2.5/M3 countersunk screw kit ordered
+- Test-print results applied: `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm, `rack_clearance` 0.2 mm; jaw neck 5.9 mm, gripper body 29.9 mm
 
 ### Added
 
@@ -44,6 +45,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Gripper decisions: straight fingers with friction pads, and a screwed-on bottom cover
 - Gripper cover (`gripper_cover`) with two jaw slots, and two-piece jaws (`gripper_jaw`) with countersunk screw holes
 - Teaching diagrams for the jaw design (free body diagram, section check, screw head types) in `docs/images`
+- Test print design (`gripper_test_print`) and STL files in `hardware/test-prints`: M2 pilot and clearance holes and sliding-gap slots, two rounds
 
 ### Fixed
 

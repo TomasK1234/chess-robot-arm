@@ -90,8 +90,8 @@ The MTR11 sits in the top of the body with its shaft pointing down. A pinion on 
 | `jaw_width` | 14 mm (EST) | |
 | `finger_length` | 38 mm | The king's head must fit under the body |
 | `gear_face_width` | 6 mm (EST) | Tooth stress about 9 MPa by the Lewis estimate, against roughly 30 MPa for printed PLA |
-| `rack_backing` | 5.7 mm (derived) | Solid material behind the rack teeth, wide enough to take a jaw screw with 2 mm of plastic all round (see option 3 below) |
-| `rack_clearance` | 0.3 mm (EST) | Sliding gap, to tune with a test print |
+| `rack_backing` | 5.9 mm (derived) | Solid material behind the rack teeth, wide enough to take a jaw screw with 2 mm of plastic all round (see option 3 below) |
+| `rack_clearance` | 0.2 mm (tested) | Sliding gap each side, from the test print (0.15 slid freely, 0.1 bound) |
 | `gripper_wall` | 1.6 mm (EST) | Outer wall of the body |
 
 The body height is built up from its layers, so it follows the real servo once the hump is measured:
@@ -117,10 +117,10 @@ The gear space is cut into the underside of the body: two rack channels and a ro
 | Parameter | Expression | Value |
 |---|---|---|
 | `gear_cavity_depth` | `gear_face_width + 2 * gear_end_clearance` | 6.5 mm |
-| `rack_channel_inner` | `pinion_pitch_radius - gear_module - rack_clearance` | 4.7 mm |
+| `rack_channel_inner` | `pinion_pitch_radius - gear_module - rack_clearance` | 4.8 mm |
 | `rack_channel_width` | `2.25 * gear_module + rack_backing + 2 * rack_clearance` | 8.55 mm |
-| `gripper_body_width` | `2 * (pinion_pitch_radius + 1.25 * gear_module + rack_backing + rack_clearance + gripper_wall)` | 29.7 mm |
-| `pinion_pocket_dia` | `2 * (pinion_pitch_radius + gear_module) + 4 * rack_clearance` | 15.2 mm |
+| `gripper_body_width` | `2 * (pinion_pitch_radius + 1.25 * gear_module + rack_backing + rack_clearance + gripper_wall)` | 29.9 mm |
+| `pinion_pocket_dia` | `2 * (pinion_pitch_radius + gear_module) + 4 * rack_clearance` | 14.8 mm |
 
 The servo pocket and hump hole are currently the exact size of the servo. A fit clearance has to be added before printing.
 
@@ -162,31 +162,65 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 
 ![Why print direction matters for the rack teeth](images/rack_teeth_print_direction.png)
 
-- **Screw positions** (jaw 1, open): 14.75 mm and 6.45 mm from the gripper centre along the slide, 10.1 mm across (`jaw_screw_line`), so 8.3 mm apart. Each hole has 2 mm of plastic (`screw_wall`) to the neck ends, the neck sides, the rack's outer face and the root of its teeth, and the screw heads clear the finger by 1.2 mm.
-- **Screw loads** (servo stalled, 13 N per jaw): the joint carries $13 \times 42.75 \approx 556$ N·mm. The screw further from the pivot is pulled with about 36 N, plus about 20 N sideways from the finger's offset. An M2 machine screw cutting its own thread in PLA holds a few hundred newtons when the walls are thick enough, so the limit is splitting the plastic, which the 2 mm walls and the test print address.
+- **Screw positions** (jaw 1, open): 14.75 mm and 6.65 mm from the gripper centre along the slide, 10.2 mm across (`jaw_screw_line`), so 8.1 mm apart. Each hole has 2 mm of plastic (`screw_wall`) to the neck ends, the neck sides, the rack's outer face and the root of its teeth, and the screw heads clear the finger by 1.2 mm.
+- **Screw loads** (servo stalled, 13 N per jaw): the joint carries $13 \times 42.75 \approx 556$ N·mm. The joint pivots about the neck's outer end, so with the screws 2.95 mm and 11.05 mm from it, the further screw is pulled with about $\frac{556 \times 11.05}{2.95^2 + 11.05^2} \approx 47$ N (an earlier estimate of 36 N used guessed positions), plus about 16 N sideways from the finger sitting 10.2 mm off the screw line. In the test print the joined pieces could not be pulled apart by hand. An M2 machine screw cutting its own thread in PLA holds a few hundred newtons when the walls are thick enough, so the limit is splitting the plastic, which the 2 mm walls and the test print address.
 
 | Parameter | Expression | Value |
 |---|---|---|
-| `m2_pilot_dia` | 1.7 mm (EST, to confirm with a test print) | 1.7 mm |
-| `m2_clearance_dia` | 2.2 mm (EST) | 2.2 mm |
+| `m2_pilot_dia` | drawn size for the A1 in PETG, from the test print | 1.9 mm |
+| `m2_clearance_dia` | drawn size for the A1 in PETG, from the test print | 2.4 mm |
 | `m2_head_dia` | DIN 7991 countersunk head | 3.8 mm |
 | `screw_wall` | least plastic round a screw hole | 2 mm |
 | `jaw_screw_length` | M2 countersunk, overall length | 12 mm |
-| `jaw_screw_inset` | `screw_wall + m2_pilot_dia / 2` | 2.85 mm |
-| `jaw_screw_line` | `rack_tip_offset + 2.25 * gear_module + screw_wall + m2_pilot_dia / 2` | 10.1 mm |
-| `jaw_neck_thickness` | `m2_pilot_dia + 2 * screw_wall` | 5.7 mm |
+| `jaw_screw_inset` | `screw_wall + m2_pilot_dia / 2` | 2.95 mm |
+| `jaw_screw_line` | `rack_tip_offset + 2.25 * gear_module + screw_wall + m2_pilot_dia / 2` | 10.2 mm |
+| `jaw_neck_thickness` | `m2_pilot_dia + 2 * screw_wall` | 5.9 mm |
 | `cover_slot_width` | `jaw_neck_thickness + 2 * rack_clearance` | 6.3 mm |
 | `cover_ledge` | `jaw_screw_line - cover_slot_width / 2 - rack_channel_inner` | 2.25 mm |
-| `rack_length` | channel length less the travel and a gap at each end | 24.2 mm |
+| `rack_length` | channel length less the travel and a gap at each end | 24.4 mm |
 | `jaw_neck_length` | 14 mm (EST) | 14 mm |
 
-- **Body width and neighbours:** the thicker rack makes the body 29.7 mm across the jaws (was 24.3 mm). `gripper_body_margin` now measures the body corner against the widest head (the knight's 25 mm) rather than a base, because the body is always at least 62 mm above the board. It leaves **1.1 mm** after the 2 mm landing error. The queen and knight overall heights have not been measured, so this should be confirmed.
+- **Body width and neighbours:** the thicker rack makes the body 29.9 mm across the jaws (was 24.3 mm). `gripper_body_margin` now measures the body corner against the widest head (the knight's 25 mm) rather than a base, because the body is always at least 62 mm above the board. It leaves **1.05 mm** after the 2 mm landing error. The queen and knight overall heights have not been measured, so this should be confirmed.
 - **Forces on one jaw** (free body diagram, servo stalled): the piece and pinion each push with 13 N, 48.75 mm apart, so the body ceiling and the cover each push back with about $\frac{13 \times 48.75}{24.2} \approx 26$ N at opposite ends of the rack. Friction at those guides means only about 45 to 55 % of the rack force reaches the piece; holding a 60 g king (friction 0.5, safety factor 3) needs about 24 to 30 % of the MTR11's stall torque.
 
 ![Forces on one jaw](images/jaw_forces.png)
 
 - **Stresses** at 13 N: finger root about 8.5 MPa (5 mm thick; 3 mm would be 23.5 MPa), top bar about 14 MPa. Printed PLA Matte is about 30 MPa along the layers and 22 MPa across them (Bambu data sheet); PETG about 34 and 23 MPa and tougher. Plan: PETG for the jaws and pinion, PLA Matte for stiff parts.
 - Fallback if the grip proves too weak: lay the servo on its side so the racks line up with the fingers (a body redesign).
+
+### Test print (December 2026)
+
+![Test print in CAD](images/test_print_cad.png)
+
+A separate Fusion design, `gripper_test_print`, with three small parts printed in the same material as the jaws (PETG). Each copies the real part it tests, including its print orientation. STL files are in `hardware/test-prints/`. The MTR11 pocket is left for a later print, once the servo has been measured with calipers.
+
+| Part | Copies | Printed | What it tests |
+|---|---|---|---|
+| Screw block, 20 x 5.7 x 9 mm | The upper jaw piece (5.7 mm neck, 2 mm walls) | Standing up | M2 pilot holes, 8 mm deep |
+| Bar strip, 20 x 4.75 x 10 mm | The top bar of the lower jaw piece | On its side (holes horizontal) | Countersunk clearance holes; screws onto the block |
+| Slot plate, 34.9 x 30 x 2.5 mm | The cover | Flat | Sliding gap: the block slides in each slot |
+
+Dot key (more dots = bigger):
+
+| Part | 1 dot | 2 dots | 3 dots | Parameter it sets |
+|---|---|---|---|---|
+| Screw block, pilot holes | 1.6 mm | 1.7 mm | 1.8 mm | `m2_pilot_dia` |
+| Bar strip, clearance holes | 2.1 mm | 2.2 mm | 2.3 mm | `m2_clearance_dia` |
+| Slot plate, slot width | 6.1 mm (0.2 mm gap each side) | 6.3 mm (0.3) | 6.5 mm (0.4) | `rack_clearance` |
+
+How to read it: the pilot hole the screw grips firmly without bulging or cracking; the clearance hole a screw drops through freely; the narrowest slot the block slides through freely without wobbling. Measure the printed holes and slots with calipers as well, to learn how the A1 sizes holes.
+
+**Round 1 results (PETG Matte, December 2026).** Small holes print undersized on the A1. Only the 1.8 mm pilot hole took an M2 screw, and it bulged the block's sides; only the 2.3 mm clearance hole passed a screw. Caliper readings (rough, small holes are hard to measure): clearance holes drawn 2.1 / 2.2 / 2.3 mm measured 1.71 / 2.02 / 2.12 mm; slots drawn 6.1 / 6.3 / 6.5 mm measured 6.06 / 6.21 / 6.43 mm; the block drawn 5.7 mm measured 5.62 mm. Block and slots shrink by about the same, so the real sliding gaps (0.22, 0.30, 0.41 mm) match the drawn ones, and the block slid freely even at 0.2 mm.
+
+**Round 2 dot key** (STL files `test_round2_*.stl`): pilot holes 1.9 / 2.0 / 2.1 mm; clearance holes 2.4 / 2.5 / 2.6 mm; slots 5.9 / 6.0 / 6.1 mm (gaps 0.1 / 0.15 / 0.2 mm each side). The winning sizes become the gripper's `m2_pilot_dia`, `m2_clearance_dia` and `rack_clearance`. These are drawn sizes for this printer: they are larger than the screw on purpose, because the A1 prints small holes about 0.2 mm under size.
+
+**Round 2 results and decision.**
+
+- Slots: 0.15 and 0.2 mm gaps slid through under the block's own weight; 0.1 mm needed a push. Chosen: **`rack_clearance` = 0.2 mm**, because the real jaw is longer and slides in two places (neck in slot, rack in channel).
+- Clearance holes: all three passed an M2 screw; 2.6 mm rattled. Chosen: **`m2_clearance_dia` = 2.4 mm**, the smallest that passes freely.
+- Pilot holes: screwing the bar strip onto the block (as the real jaw is assembled), 2.1 mm spun loose; 1.9 and 2.0 mm both clamped the parts so they could not be pulled apart, with no bulging. Chosen: **`m2_pilot_dia` = 1.9 mm**, which leaves more plastic for the thread. (In round 1 the walls bulged because the screw was driven into the block alone, and its cone-shaped head wedged into the flat top; with the head in a countersink, nothing bulged.)
+- Tightening: in plastic there is no hard stop. Turn until the head sits flush and firms up, then stop; further turning strips the printed thread. Use the small hex key, not a large screwdriver.
+- Applied to `arm_layout` (December 2026): every timeline step rebuilt; no overlaps with the jaws open, half closed or closed; every sliding gap 0.2 mm; every screw hole keeps 2 mm of plastic; the body is 29.9 mm across with 1.05 mm spare beside a neighbouring knight's head. The future cover screws (x = ±13 mm) still have 3.85 to 4.65 mm of plastic round them and 10.5 mm of solid body above the cover.
 
 ## 2. Reachability
 
@@ -299,8 +333,9 @@ The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
 - [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, the servo tab screws and the mount to the Z carriage.
-- [ ] Print a test piece before the gripper: MTR11 pocket and hump hole sizes, a sliding tab in slots with 0.2, 0.3 and 0.4 mm gaps, and M2 pilot holes of 1.6, 1.7 and 1.8 mm plus a 2.2 mm clearance hole. Feed the results back into `rack_clearance`, `m2_pilot_dia` and `m2_clearance_dia`.
-- [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.1 mm spare beside a neighbouring knight's head.
+- [x] Print test pieces for the sliding gap and the M2 holes (two rounds, December 2026): `rack_clearance` 0.2 mm, `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm.
+- [ ] Print a servo-pocket test (MTR11 pocket and hump hole) once the servo has been measured with calipers.
+- [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.05 mm spare beside a neighbouring knight's head.
 - [ ] Split the links for the 256 mm Bambu A1 bed (beam plus bolt-on end hubs), or decide whether the lab's Markforged printer is still an option.
 - [ ] Decide the baseboard at the start of the pedestal stage: a shop-cut 9 mm panel with printed corner stops (preferred) or a desk clamp with no baseboard.
 - [ ] Carried forward to the Z axis: space the guide bushings about 37 mm apart.
