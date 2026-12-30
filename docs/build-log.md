@@ -4,6 +4,12 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Cover screws
+
+- **Modelled the two cover screws** (M2 × 10 countersunk, from below, x = ±13 mm): 2.4 mm holes in the cover with a countersink, 1.9 mm pilots 8.25 mm deep in the body. Above the +13 mm pilot sits the servo pocket floor, 2.25 mm away; a check parameter, `cover_screw_clearance`, watches it.
+- **Sank the heads 0.2 mm below the cover** (countersink 4.2 mm instead of 3.8 mm), because the jaws' top bars slide only 0.25 mm under the cover and pass right over the heads.
+- Checked: all features healthy, pilots blind, every hole has at least 3.85 mm of plastic round it.
+
 ### Servo fit
 
 - **Switched the MTR11 sizes to the TowerPro SG90 datasheet** (22.7 x 12.2 mm case, 32.3 mm tab span, 27 mm tab holes). The ruler said 22.5 x 11.5 mm; the width disagrees by 0.7 mm. Using the larger figures means any error leaves the pocket loose, which tape fixes, rather than tight, which needs filing next to thin walls.

@@ -252,6 +252,17 @@ The servo pocket and hump hole have a fit gap of `servo_fit_gap` = 0.15 mm each 
 - No separate servo-pocket test print: the first gripper print (needed anyway to test the jaws and pinion) is the test. If the pocket is loose, wrap tape round the case; if it is tight, reprint the body (about 14 g, roughly an hour).
 - Checked: all 45 timeline steps healthy, body one solid, no overlaps with the jaws or cover, both tab holes blind (`tab_pilot_clearance` 1.25 mm), 2 mm past the far hole, `mtr11_envelope_margin` 1.45 mm, `gripper_body_margin` 1.05 mm.
 
+**Cover screws (December 2026).**
+
+![Cover screws from below](images/cover_screws_below.png)
+
+- Two M2 × 10 countersunk screws from below through the cover into the body, on the centre line at x = ±13 mm (`cover_screw_x`). Features: `cover_screw_clearance_holes` (cover) and `cover_screw_pilot` (body), placed by the sketches `cover_screw_points` and `cover_screw_pilots`.
+- Cover holes 2.4 mm (`m2_clearance_dia`) with a 90° countersink 4.2 mm across (`cover_countersink_dia = m2_head_dia + 0.4 mm`), so each head sits 0.2 mm inside the cover. The jaws' top bars slide 0.25 mm under the cover and pass over the heads, leaving 0.45 mm.
+- Pilots 1.9 mm, flat-bottomed, `cover_screw_pilot_depth = cover_screw_length - gripper_floor + 0.75 mm` = 8.25 mm (7.5 mm of thread). At x = +13 mm the servo pocket floor is above, leaving 2.25 mm (`cover_screw_clearance`, check parameter).
+- Plastic round the pilots: 3.85 mm to a rack channel, 4.65 mm to the pinion pocket, 5.55 mm to the body end; 4.4 mm from the countersink to the cover end.
+- Assembly: the cover goes on before the lower jaw pieces, which can sit over the heads. To take the cover off, remove the lower jaw pieces first.
+- Checked: all 49 timeline steps healthy; the pilots removed exactly their own volume, so they are blind.
+
 ### Test print (December 2026)
 
 ![Test print in CAD](images/test_print_cad.png)
@@ -396,7 +407,7 @@ The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm
 - [ ] Re-measure both servos with calipers. The MTR11 pocket has its fit gap (0.15 mm); the first gripper print is the fit test.
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
-- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, and the mount to the Z carriage. The pad pockets, the ear under the far servo tab, the two tab pilot holes and the servo fit gap are modelled (December 2026).
+- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the pinion-to-servo attachment, and the mount to the Z carriage. The pad pockets, the ear under the far servo tab, the two tab pilot holes, the servo fit gap and the cover screws are modelled (December 2026).
 - [x] Print test pieces for the sliding gap and the M2 holes (two rounds, December 2026): `rack_clearance` 0.2 mm, `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm.
 - [x] ~~Print a servo-pocket test~~ Dropped: the first gripper print is the servo fit test (tape if loose, reprint the body if tight).
 - [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.05 mm spare beside a neighbouring knight's head.

@@ -52,6 +52,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Ear under the far MTR11 mounting tab (full body height, 11.5 mm wide, reaching 21.95 mm) so its screw keeps 2 mm of plastic; parameters `mtr11_tab_hole_spacing`, `mtr11_tab_hole_offset`, `body_ear_reach`, `body_ear_width`
 - MTR11 tab pilot holes (M2 × 8, 6.75 mm deep, flat-bottomed) with the check parameter `tab_pilot_clearance`; parameters `servo_screw_length`, `servo_screw_pilot_depth`
 - `servo_fit_gap` (0.15 mm each side) on the MTR11 pocket and hump hole
+- Cover screws: 2 × M2 × 10 countersunk at x = ±13 mm, heads sunk 0.2 mm below the cover, 8.25 mm pilots in the body, check parameter `cover_screw_clearance`
 
 ### Fixed
 
