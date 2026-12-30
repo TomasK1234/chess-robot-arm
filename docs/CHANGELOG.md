@@ -48,6 +48,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Teaching diagrams for the jaw design (free body diagram, section check, screw head types) in `docs/images`
 - Test print design (`gripper_test_print`) and STL files in `hardware/test-prints`: M2 pilot and clearance holes and sliding-gap slots, two rounds
 - Jaw pad pockets (12 x 8 x 0.5 mm with a 1 mm rim) and pad parameters; 1 mm neoprene foam pads ordered
+- Ear under the far MTR11 mounting tab (full body height, 11.5 mm wide, reaching 21.95 mm) so its screw keeps 2 mm of plastic; parameters `mtr11_tab_hole_spacing`, `mtr11_tab_hole_offset`, `body_ear_reach`, `body_ear_width`
 
 ### Fixed
 

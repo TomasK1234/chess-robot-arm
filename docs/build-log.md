@@ -4,6 +4,13 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Servo tab ear
+
+- **Found a problem:** the MTR11's far tab hole lands about 19 mm from the shaft, but the body ended at 19.5 mm, so the screw would break out of the end.
+- **Moving the screw inward does not work,** because the hole is part of the servo's tab. Sliding the whole servo back would move the pinion, and with it the grip point, off the body's centre: the same as lengthening the body, which would put the body corner too close to a neighbouring piece.
+- **Added an ear** under that tab only: full body height (strongest, no supports), as wide as the servo (11.5 mm, supports the whole tab), reaching 21.95 mm so 2 mm of plastic surrounds the pilot hole. Its corner stays inside the body's own corners, so the clearance beside neighbouring pieces is unchanged. Driven by the new parameters `mtr11_tab_hole_spacing` (27.5 mm, an online estimate to replace with a caliper measurement), `mtr11_tab_hole_offset`, `body_ear_reach` and `body_ear_width`.
+- Checked: all features healthy, no overlaps in any jaw position, and the ear follows a change in the hole spacing.
+
 ### Jaw pads
 
 - **Chose and ordered the pad material:** 1 mm self-adhesive neoprene foam from CRH Supplies.

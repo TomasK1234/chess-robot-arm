@@ -198,6 +198,29 @@ The servo pocket and hump hole are currently the exact size of the servo. A fit 
 - The pad stands 0.5 mm proud (`pad_protrusion`). At a normal grip it squashes about 0.3 mm, so the plastic never touches the piece; at a full stall the plastic may just touch.
 - The fingers stay where they were (option A): `jaw_open` is still the 29 mm gap between the fingers, and the pads are `pad_gap_open` = 28 mm apart when open and `pad_gap_closed` = 6 mm when closed. That leaves 1.5 mm landing allowance beside a 25 mm knight head, and keeps the body's 1.05 mm spare beside a neighbouring knight. Moving the fingers out instead would have cut that spare to about 0.65 mm.
 
+**Servo tab ear (December 2026).**
+
+![Gripper body with the ear under the far servo tab](images/gripper_body_ear_iso.png)
+
+- **Problem found:** the MTR11's far mounting-tab hole sits about 19 mm from the shaft (`mtr11_tab_hole_offset`), but the body ended at 19.5 mm, so a pilot hole there would break out of the end. The tab itself sticks out to 21.25 mm.
+- **Why the screw cannot just move inward:** the hole is moulded into the servo's tab, so the screw has to go where the hole is. Sliding the whole servo back instead moves the pinion, and the jaws close around the pinion, so the piece would sit off the body's centre. It would need 2.45 mm, which pushes that end of the body 26.6 mm from the piece centre, past the 25.6 mm limit. It is the same as lengthening the body.
+
+![Why the screw cannot move](images/tab_screw_move_idea.png)
+
+- **Rejected:** lengthening the whole body (corners about 27 mm from the piece centre, past the limit), and a single screw plus a printed clip.
+- **Chosen: an ear** under the far tab only, full body height, drawn in `body_outline` and made by the same `body_block` extrusion. Full height means it is strongest and prints without supports whichever way up the body goes; a shelf would only have saved about 0.25 g.
+- Width 11.5 mm, the same as the servo (`body_ear_width = mtr11_body_width`), so it supports the whole tab and allows for a hole that is not quite centred. Its corner is 22.7 mm from the piece centre, inside the body's own corners (24.6 mm), so it changes nothing beside neighbouring pieces; `gripper_body_margin` stays 1.05 mm.
+- Knock-on effect: the ear uses the middle of the +x end face, so the gripper's mount to the Z carriage has to go on the long sides or the top.
+- The near tab hole (about 8.5 mm from the shaft on the other side) is only about 1.25 mm from the servo pocket, and a screw longer than about 6 mm would break into the pinion pocket. It needs a short screw; to be settled with the tab screw holes.
+- Checked: all 43 timeline steps healthy, body one solid (409 mm³ larger), no overlaps with the jaws open, half closed or closed, 2 mm of plastic past the pilot hole. Changing `mtr11_tab_hole_spacing` to 28.5 mm moved the ear end to 22.45 mm by itself.
+
+| Parameter | Expression | Value |
+|---|---|---|
+| `mtr11_tab_hole_spacing` | EST from online SG90 drawings; measure with calipers | 27.5 mm |
+| `mtr11_tab_hole_offset` | `mtr11_body_length / 2 - mtr11_shaft_from_end + mtr11_tab_hole_spacing / 2` | 19 mm |
+| `body_ear_reach` | `mtr11_tab_hole_offset + screw_wall + m2_pilot_dia / 2` | 21.95 mm |
+| `body_ear_width` | `mtr11_body_width` | 11.5 mm |
+
 ### Test print (December 2026)
 
 ![Test print in CAD](images/test_print_cad.png)
@@ -338,11 +361,11 @@ The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm
 ## 7. Open questions
 
 - [x] Measure the real MTR7 and MTR11 servos (by ruler; see the measured servos table in section 1).
-- [ ] Measure the MTR11 hump height (flat top of the case to the top of the round raised part around the shaft) and hump diameter. Then the same on the MTR7, the spline diameters and the tab screw holes.
+- [ ] Measure the MTR11 hump height (flat top of the case to the top of the round raised part around the shaft) and hump diameter. Then the same on the MTR7, the spline diameters and the tab screw holes (the MTR11 tab hole spacing is an online SG90 estimate, 27.5 mm, in `mtr11_tab_hole_spacing`).
 - [ ] Re-measure both servos with calipers, or print a test-fit pocket, before printing anything that holds a servo. Add a fit clearance to the servo pocket and hump hole.
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
-- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, the servo tab screws and the mount to the Z carriage.
+- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the cover screw holes, the pinion-to-servo attachment, the pad recess in the fingers, fit clearances for the servo pocket and hump hole, the servo tab screws and the mount to the Z carriage. The ear under the far servo tab is modelled (December 2026).
 - [x] Print test pieces for the sliding gap and the M2 holes (two rounds, December 2026): `rack_clearance` 0.2 mm, `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm.
 - [ ] Print a servo-pocket test (MTR11 pocket and hump hole) once the servo has been measured with calipers.
 - [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.05 mm spare beside a neighbouring knight's head.
