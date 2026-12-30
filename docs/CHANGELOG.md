@@ -53,6 +53,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - MTR11 tab pilot holes (M2 × 8, 6.75 mm deep, flat-bottomed) with the check parameter `tab_pilot_clearance`; parameters `servo_screw_length`, `servo_screw_pilot_depth`
 - `servo_fit_gap` (0.15 mm each side) on the MTR11 pocket and hump hole
 - Cover screws: 2 × M2 × 10 countersunk at x = ±13 mm, heads sunk 0.2 mm below the cover, 8.25 mm pilots in the body, check parameter `cover_screw_clearance`
+- Pinion (`gripper_pinion`): 12 teeth, module 1, parametric involute flanks, 0.15 mm backlash, 4.8 mm spline bore and 2 mm push-off hole; rack teeth (7 gaps per jaw)
 
 ### Fixed
 

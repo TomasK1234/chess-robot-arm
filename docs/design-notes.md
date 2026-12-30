@@ -263,6 +263,31 @@ The servo pocket and hump hole have a fit gap of `servo_fit_gap` = 0.15 mm each 
 - Assembly: the cover goes on before the lower jaw pieces, which can sit over the heads. To take the cover off, remove the lower jaw pieces first.
 - Checked: all 49 timeline steps healthy; the pilots removed exactly their own volume, so they are blind.
 
+**Pinion and rack teeth (December 2026).**
+
+![Pinion meshing with both racks](images/pinion_racks_iso.png)
+
+- **Pinion** (`gripper_pinion`, PETG): 12 teeth, module 1, 20° pressure angle, pitch diameter 12 mm, tips 14 mm (0.4 mm clear of the 14.8 mm pocket), roots 9.5 mm. 6 mm thick at z = 45.75 to 51.75 mm (`pinion_bottom`), 0.25 mm clear of the cover and the cavity roof.
+- **Fully parametric teeth:** a tooth flank is an involute, which a sketch cannot draw directly, so each flank is a spline through 5 points placed by dimensions whose expressions compute the involute from `gear_module`, `pinion_teeth`, `gear_pressure_angle` and `pinion_backlash` (`pinion_base_half_angle` holds the involute maths). The spline is within 0.007 mm of the true curve. One tooth is joined to the root disc and patterned `pinion_teeth` times.
+- **Backlash** 0.15 mm (`pinion_backlash`): half thins the pinion teeth, half widens the rack gaps.
+- **Small-gear check:** with 12 teeth the rack tips can dig into the pinion roots (interference). A simulation of the racks rolling past every 1.5° showed only a 0.004 mm² speck with perfect teeth and none with the backlash, so standard teeth are used (contact ratio about 1.7).
+- **Bore:** 4.8 mm (`mtr11_spline_dia`) from the top, 3.5 mm deep (`pinion_bore_depth` = spline engagement 2.75 mm + 0.75 mm), for a press fit on the servo spline; a 2 mm hole continues through to let air out and to push the pinion off with a pin. Untested until the servo is back; the pinion weighs about 0.7 g, so a reprint is trivial.
+- **Rack teeth:** 7 gaps per jaw (`rack_gap_count`), pitch $\pi m$ = 3.14 mm, root width `rack_gap_root_width` (0.74 mm), 2.25 mm deep, cut once in `gripper_jaw` so both jaws have them. 2 mm of plastic between the tooth roots and the jaw screw holes.
+- **Servo angle:** full travel is $\frac{11}{6}$ rad = 105° of the servo's roughly 180°.
+- Checked: all 62 timeline steps healthy. The jaws were moved in 13 steps from open to closed with the pinion turned to match: no overlap with the jaws, body or cover at any step; closest tooth approach 0.057 mm. Changing `pinion_backlash` to 0.3 mm thinned both pinion and rack teeth with no errors.
+
+| Parameter | Expression | Value |
+|---|---|---|
+| `gear_pressure_angle` | standard | 20° |
+| `pinion_backlash` | total play at the pitch line | 0.15 mm |
+| `pinion_base_radius` | `pinion_pitch_radius * cos(gear_pressure_angle)` | 5.64 mm |
+| `pinion_tip_radius` | `pinion_pitch_radius + gear_module` | 7 mm |
+| `pinion_root_radius` | `pinion_pitch_radius - 1.25 * gear_module` | 4.75 mm |
+| `pinion_bottom` | `cover_bottom_height + gripper_floor + gear_end_clearance` | 45.75 mm |
+| `pinion_bore_depth` | `mtr11_spline_length - gear_end_clearance + 0.75 mm` | 3.5 mm |
+| `rack_gap_count` | gaps per rack | 7 |
+| `rack_gap_root_width` | `PI * gear_module / 2 + pinion_backlash / 2 - 2 * 1.25 * gear_module * tan(gear_pressure_angle)` | 0.74 mm |
+
 ### Test print (December 2026)
 
 ![Test print in CAD](images/test_print_cad.png)
@@ -407,7 +432,7 @@ The baseboard is `baseboard_width` x `baseboard_depth`, currently 519 x 543.5 mm
 - [ ] Re-measure both servos with calipers. The MTR11 pocket has its fit gap (0.15 mm); the first gripper print is the fit test.
 - [ ] Decide `mtr7_height` and the shoulder mounting. The layout still uses 45.5 mm, and the reshaped servo model sits about 4 mm above the pedestal top.
 - [ ] Verify the bearing's hole pattern. One listing quotes a 65 mm circle, and it is not clear whether that applies to both plates. The first parcel was lost in the post; a replacement is awaited.
-- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion and rack teeth, the pinion-to-servo attachment, and the mount to the Z carriage. The pad pockets, the ear under the far servo tab, the two tab pilot holes, the servo fit gap and the cover screws are modelled (December 2026).
+- [ ] Design the gripper and the Z mechanism, and check how much the upper hardware limits the lift height. The gripper body, cover and two-piece jaws (with their screw holes) are modelled. Still to do: the pinion-to-servo attachment (press fit modelled, to test), and the mount to the Z carriage. The pad pockets, the ear under the far servo tab, the two tab pilot holes, the servo fit gap, the cover screws, the pinion and the rack teeth are modelled (December 2026).
 - [x] Print test pieces for the sliding gap and the M2 holes (two rounds, December 2026): `rack_clearance` 0.2 mm, `m2_pilot_dia` 1.9 mm, `m2_clearance_dia` 2.4 mm.
 - [x] ~~Print a servo-pocket test~~ Dropped: the first gripper print is the servo fit test (tape if loose, reprint the body if tight).
 - [ ] Measure the overall heights of the queen and knight. The gripper body has only 1.05 mm spare beside a neighbouring knight's head.

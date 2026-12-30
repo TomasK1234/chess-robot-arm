@@ -4,6 +4,14 @@ Newest entries first. Each entry records what was done and what was decided, wit
 
 ## December 2026
 
+### Pinion and rack teeth
+
+- **Modelled the pinion:** 12 teeth, module 1, 14 mm across the tips, 6 mm thick, with a 4.8 mm press-fit bore for the servo spline and a 2 mm push-off hole.
+- **Made the tooth shape parametric** at Tomas's request: each curved flank is a smooth curve through 5 points whose positions are calculated by expressions, so the teeth redraw when the gear parameters change. The curve is within 0.007 mm of the true involute.
+- **Checked a small-gear problem first:** 12-tooth gears can be dug into by the rack tips. A simulation showed no contact once the 0.15 mm backlash is included, so standard teeth are used.
+- **Cut the rack teeth:** 7 gaps per jaw, 3.14 mm apart, made once in the shared jaw component.
+- Checked: moving the jaws open to closed in 13 steps with the pinion turned to match, nothing overlaps (closest 0.057 mm); a backlash change rebuilds both gears. Full travel turns the servo 105°.
+
 ### Cover screws
 
 - **Modelled the two cover screws** (M2 × 10 countersunk, from below, x = ±13 mm): 2.4 mm holes in the cover with a countersink, 1.9 mm pilots 8.25 mm deep in the body. Above the +13 mm pilot sits the servo pocket floor, 2.25 mm away; a check parameter, `cover_screw_clearance`, watches it.
